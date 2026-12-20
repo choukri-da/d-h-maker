@@ -6,8 +6,6 @@ import { createClient } from '@/lib/supabase/client';
 
 export default function AuthPage() {
   const router = useRouter();
-  const supabase = createClient();
-
   const [isSignUp, setIsSignUp] = useState(false);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -20,6 +18,10 @@ export default function AuthPage() {
     setMessage(null);
 
     try {
+      // Create the browser client only after a user submits the form.
+      // This avoids initializing Supabase during Next.js server prerendering.
+      const supabase = createClient();
+
       if (isSignUp) {
         const { error } = await supabase.auth.signUp({
           email: email.trim(),
